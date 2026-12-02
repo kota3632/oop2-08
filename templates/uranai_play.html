@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+    <div class="result_box rank_{{ uranai_rank }}">
+      <p class="user_label">{{ name }} さんの運勢レベル</p>
+      <p class="rank_number">{{ uranai_rank }} <span>/ 5</span></p>
+      <p class="rank_stars">
+        {% for i in range(uranai_rank) %}★{% endfor %}{% for i in range(5 - uranai_rank) %}☆{% endfor %}
+      </p>
+      <p class="result_message">{{ result_message }}</p>
+    </div>
+    <button type="button" onclick="window.history.back(); return false;">もう一度占う</button>
+  </main>
+</body>
+</html>
