@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -73,6 +74,10 @@ def janken_play():
                            hand=hand,
                            cpu=cpu,
                            is_win=is_win)
+
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
